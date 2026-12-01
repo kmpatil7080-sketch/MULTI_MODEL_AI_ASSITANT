@@ -33,25 +33,31 @@ PAGES = [
     "AI Chat",
     "Image Generator",
     "PDF Assistant",
-    "AI Agent",
-    "About Developer"
+    "AI Agent"
 ]
 
 if "nav" not in st.session_state:
     st.session_state.nav = "Home"
+
+if "navigation_radio" not in st.session_state:
+    st.session_state.navigation_radio = "Home"
 
 
 def navigate(page):
     st.session_state.nav = page
 
 
+def navigate_from_radio():
+    st.session_state.nav = st.session_state.navigation_radio
+
+
 def render_html(content):
-    """Render HTML directly without Markdown code-block issues."""
+    """Render HTML directly using Streamlit's HTML renderer."""
     st.html(textwrap.dedent(content).strip())
 
 
 # =====================================================
-# MINIMAL PREMIUM DESIGN SYSTEM
+# DESIGN SYSTEM + ANIMATIONS
 # =====================================================
 
 st.markdown("""
@@ -75,7 +81,10 @@ html, body, [class*="css"] {
 }
 
 .stApp {
-    background: var(--bg);
+    background:
+        radial-gradient(ellipse at 15% 5%, #7156b512, transparent 35%),
+        radial-gradient(ellipse at 90% 80%, #36b9c00b, transparent 35%),
+        var(--bg);
     color: var(--white);
 }
 
@@ -112,6 +121,41 @@ p, li {
     color: var(--muted);
 }
 
+hr {
+    border-color: var(--border);
+}
+
+#MainMenu, footer {
+    visibility: hidden;
+}
+
+/* ANIMATION KEYFRAMES */
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 12px #a18aff18; }
+    50% { box-shadow: 0 0 27px #a18aff45; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .45; }
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+@keyframes borderGlow {
+    0%, 100% { border-color: #343044; }
+    50% { border-color: #7967b7; }
+}
+
 /* SIDEBAR BRAND */
 
 .brand {
@@ -122,7 +166,8 @@ p, li {
 .brand-logo {
     font-size: 43px;
     margin-bottom: 12px;
-    filter: drop-shadow(0 0 12px #9b83ff55);
+    filter: drop-shadow(0 0 12px #9b83ff75);
+    animation: float 4s ease-in-out infinite;
 }
 
 .brand-title {
@@ -146,12 +191,13 @@ p, li {
     font-size: 13px;
     padding: 7px 10px;
     border-radius: 8px;
-    transition: 0.2s ease;
+    transition: all .25s ease;
 }
 
 [data-testid="stRadio"] label:hover {
     background: #1b1e2a;
     color: white !important;
+    transform: translateX(3px);
 }
 
 [data-testid="stRadio"] input {
@@ -181,13 +227,16 @@ p, li {
     font-size: 11px;
     font-weight: 700;
     white-space: nowrap;
+    animation: pulse 2s ease-in-out infinite;
 }
 
 /* HERO */
 
 .hero {
+    position: relative;
+    overflow: hidden;
     background:
-        radial-gradient(circle at 90% 10%, #8065d929, transparent 38%),
+        radial-gradient(circle at 90% 10%, #8065d935, transparent 38%),
         linear-gradient(140deg, #171a25, #10121a);
     border: 1px solid #303443;
     border-radius: 20px;
@@ -196,6 +245,20 @@ p, li {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    animation: borderGlow 6s ease-in-out infinite;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    right: -75px;
+    bottom: -100px;
+    border-radius: 50%;
+    background: #8d76ff22;
+    filter: blur(30px);
+    animation: float 5s ease-in-out infinite;
 }
 
 .eyebrow {
@@ -214,9 +277,11 @@ p, li {
 }
 
 .gradient-text {
-    background: linear-gradient(90deg, #b29bff, #6bd8e9);
+    background: linear-gradient(90deg, #b29bff, #6bd8e9, #b29bff);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    animation: gradientMove 5s linear infinite;
 }
 
 .hero-tagline {
@@ -235,7 +300,7 @@ p, li {
 
 .hero-visual {
     background:
-        radial-gradient(circle, #7660bc20, transparent 65%),
+        radial-gradient(circle, #7660bc25, transparent 65%),
         #12141d;
     border: 1px solid #303443;
     border-radius: 20px;
@@ -245,11 +310,12 @@ p, li {
     justify-content: center;
     flex-direction: column;
     padding: 20px;
+    animation: glow 5s ease-in-out infinite;
 }
 
 .robot {
     font-size: 100px;
-    filter: drop-shadow(0 0 20px #9b83ff55);
+    filter: drop-shadow(0 0 20px #9b83ff65);
     animation: float 4s ease-in-out infinite;
 }
 
@@ -257,11 +323,6 @@ p, li {
     color: #b8aaff;
     font-size: 12px;
     margin-top: 15px;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
 }
 
 /* SECTION HEADINGS */
@@ -281,13 +342,13 @@ p, li {
     border-radius: 16px;
     padding: 20px;
     min-height: 175px;
-    transition: 0.25s ease;
+    transition: all .3s ease;
 }
 
 .feature-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     border-color: #8272bd;
-    box-shadow: 0 8px 25px #00000035;
+    box-shadow: 0 10px 30px #7660bd20;
 }
 
 .feature-icon {
@@ -316,6 +377,12 @@ p, li {
     border-radius: 14px;
     padding: 17px;
     min-height: 105px;
+    transition: all .25s ease;
+}
+
+.status-card:hover {
+    border-color: #7967b7;
+    transform: translateY(-3px);
 }
 
 .status-label {
@@ -351,14 +418,15 @@ p, li {
     border-bottom: none;
 }
 
-/* DEVELOPER SIDEBAR */
+/* DEVELOPER SIDEBAR CARD */
 
 .developer-sidebar {
-    background: #171a24;
-    border: 1px solid #303443;
-    border-radius: 13px;
-    padding: 15px;
-    margin-top: 15px;
+    background: linear-gradient(145deg, #1b1c2b, #11141d);
+    border: 1px solid #39364f;
+    border-radius: 16px;
+    padding: 13px;
+    margin-top: 8px;
+    animation: glow 5s ease-in-out infinite;
 }
 
 .developer-label {
@@ -366,22 +434,49 @@ p, li {
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.5px;
+    text-align: center;
+    margin-bottom: 10px;
 }
 
-.developer-name {
+/* Sidebar profile photo */
+[data-testid="stSidebar"] [data-testid="stImage"] {
+    display: flex;
+    justify-content: center;
+}
+
+[data-testid="stSidebar"] [data-testid="stImage"] img {
+    width: 86px !important;
+    height: 86px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    border: 3px solid #a18aff !important;
+    box-shadow: 0 0 18px #a18aff55;
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Developer card button */
+[data-testid="stSidebar"] div.stButton > button {
+    width: 100%;
+    min-height: 75px;
+    white-space: pre-line;
+    text-align: center;
+    background: linear-gradient(145deg, #202236, #151824);
+    border: 1px solid #4a4567;
+    border-radius: 12px;
     color: white;
-    font-size: 13px;
-    font-weight: 700;
-    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.7;
+    transition: all .3s ease;
 }
 
-.developer-role {
-    color: #9ba3b3;
-    font-size: 11px;
-    margin-top: 5px;
+[data-testid="stSidebar"] div.stButton > button:hover {
+    background: linear-gradient(145deg, #302b4d, #1b2030);
+    border-color: #a18aff;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 22px #8d76ff30;
 }
 
-/* PROFILE */
+/* PROFILE PAGE */
 
 .profile-card {
     background: linear-gradient(145deg, #171a25, #10121a);
@@ -389,6 +484,7 @@ p, li {
     border-radius: 20px;
     padding: 25px;
     text-align: center;
+    animation: borderGlow 6s ease-in-out infinite;
 }
 
 .profile-name {
@@ -421,6 +517,12 @@ p, li {
     color: #c9c2ff;
     font-size: 11px;
     margin: 4px;
+    transition: all .2s ease;
+}
+
+.profile-tag:hover {
+    border-color: #a18aff;
+    transform: translateY(-2px);
 }
 
 .profile-link {
@@ -434,13 +536,15 @@ p, li {
     text-decoration: none !important;
     font-size: 13px;
     font-weight: 600;
+    transition: all .25s ease;
 }
 
 .profile-link:hover {
     background: #302b49;
+    box-shadow: 0 0 18px #a18aff30;
 }
 
-/* PROFILE IMAGE */
+/* GENERAL IMAGES */
 
 [data-testid="stImage"] img {
     border-radius: 14px;
@@ -455,7 +559,7 @@ div.stButton > button {
     border-radius: 9px;
     min-height: 42px;
     font-weight: 600;
-    transition: 0.2s ease;
+    transition: all .2s ease;
 }
 
 div.stButton > button:hover {
@@ -498,14 +602,6 @@ div.stButton > button:focus {
     background: #12151e;
     border: 1px solid #272c3a;
     border-radius: 12px;
-}
-
-hr {
-    border-color: var(--border);
-}
-
-#MainMenu, footer {
-    visibility: hidden;
 }
 
 /* TABLET */
@@ -612,6 +708,15 @@ hr {
     }
 }
 
+/* Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -640,19 +745,31 @@ with st.sidebar:
     st.radio(
         "Navigation",
         PAGES,
-        key="nav",
-        label_visibility="collapsed"
+        key="navigation_radio",
+        label_visibility="collapsed",
+        on_change=navigate_from_radio
     )
 
     st.divider()
 
     render_html("""
     <div class="developer-sidebar">
-        <div class="developer-label">DEVELOPED BY</div>
-        <div class="developer-name">Kamlesh Maruti Patil</div>
-        <div class="developer-role">AI Developer & Project Creator</div>
+        <div class="developer-label">✦ DEVELOPED BY</div>
     </div>
     """)
+
+    if PROFILE_IMAGE.exists():
+        st.image(str(PROFILE_IMAGE), width=86)
+    else:
+        st.warning("Profile image not found in assets folder.")
+
+    if st.button(
+        "Kamlesh Maruti Patil\nAI Developer & Project Creator\n↗ VIEW ABOUT DEVELOPER",
+        key="developer_profile_button",
+        use_container_width=True
+    ):
+        navigate("About Developer")
+        st.rerun()
 
 
 # =====================================================
@@ -1122,7 +1239,7 @@ elif st.session_state.nav == "AI Agent":
 
 elif st.session_state.nav == "About Developer":
 
-    st.title("About the Developer")
+    st.title("✦ About the Developer")
     st.caption("The person behind this AI workspace.")
 
     image_col, details_col = st.columns([1, 2], gap="large")
@@ -1130,14 +1247,11 @@ elif st.session_state.nav == "About Developer":
     with image_col:
 
         if PROFILE_IMAGE.exists():
-
             st.image(
                 str(PROFILE_IMAGE),
                 width=220
             )
-
         else:
-
             render_html("""
             <div style="
                 width:190px;
@@ -1150,6 +1264,7 @@ elif st.session_state.nav == "About Developer":
                 justify-content:center;
                 font-size:65px;
                 margin:auto;
+                animation: glow 4s ease-in-out infinite;
             ">👨‍💻</div>
             """)
 
@@ -1179,7 +1294,8 @@ elif st.session_state.nav == "About Developer":
 
         <a class="profile-link"
            href="{GITHUB_URL}"
-           target="_blank">
+           target="_blank"
+           rel="noopener noreferrer">
             View GitHub Profile ↗
         </a>
         """)
