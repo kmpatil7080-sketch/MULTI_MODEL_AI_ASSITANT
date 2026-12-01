@@ -1,35 +1,25 @@
 
-import os
 import base64
 import json
 import urllib.request
 import urllib.error
-from pathlib import Path
 from io import BytesIO
 
-from dotenv import load_dotenv
 from PIL import Image
 
-
-# Load credentials from the project's .env file
-BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
-
-CLOUDFLARE_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN")
-CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID")
+from config.settings import (
+    CLOUDFLARE_API_TOKEN,
+    CLOUDFLARE_ACCOUNT_ID,
+)
 
 MODEL_NAME = "@cf/black-forest-labs/flux-1-schnell"
 
 
 def generate_image(prompt):
-    """
-    Generate an image from a text prompt using Cloudflare Workers AI.
-    Returns a PIL Image object.
-    """
-
     if not CLOUDFLARE_API_TOKEN or not CLOUDFLARE_ACCOUNT_ID:
         raise ValueError(
-            "Cloudflare credentials are missing. Check your .env file."
+            "Cloudflare credentials are missing. "
+            "Configure them in .env or Streamlit Secrets."
         )
 
     if not prompt or not prompt.strip():
@@ -39,22 +29,22 @@ def generate_image(prompt):
         raise ValueError("The prompt must be 2048 characters or fewer.")
 
     url = (
-        f"https://api.cloudflare.com/client/v4/accounts/"
+        "https://api.cloudflare.com/client/v4/accounts/"
         f"{CLOUDFLARE_ACCOUNT_ID}/ai/run/{MODEL_NAME}"
     )
 
-    payload = json.dumps({
-        "prompt": prompt.strip()
-    }).encode("utf-8")
+    payload = json.dumps(
+        {"prompt": prompt.strip()}
+    ).encode("utf-8")
 
     request = urllib.request.Request(
         url,
         data=payload,
         headers={
             "Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}",
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
         },
-        method="POST"
+        method="POST",
     )
 
     try:
