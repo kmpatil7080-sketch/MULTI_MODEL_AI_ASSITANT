@@ -56,6 +56,16 @@ def render_html(content):
     st.html(textwrap.dedent(content).strip())
 
 
+@st.dialog("Developer Profile Photo")
+def show_full_profile_photo():
+    """Show the original developer photo at a larger size."""
+    if PROFILE_IMAGE.exists():
+        st.image(str(PROFILE_IMAGE), use_container_width=True)
+        st.caption("Full-size view of the original profile image.")
+    else:
+        st.warning("Profile image not found in the assets folder.")
+
+
 # =====================================================
 # DESIGN SYSTEM + ANIMATIONS
 # =====================================================
@@ -548,6 +558,14 @@ hr {
 
 [data-testid="stImage"] img {
     border-radius: 14px;
+}
+
+/* Larger, clearer developer portrait on the About page */
+.developer-photo-caption {
+    color: #9ba3b3;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 8px;
 }
 
 /* BUTTONS */
@@ -1242,15 +1260,25 @@ elif st.session_state.nav == "About Developer":
     st.title("✦ About the Developer")
     st.caption("The person behind this AI workspace.")
 
-    image_col, details_col = st.columns([1, 2], gap="large")
+    image_col, details_col = st.columns([1.15, 1.85], gap="large")
 
     with image_col:
 
         if PROFILE_IMAGE.exists():
+            # Display the original image at a larger size without resizing
+            # or compressing the source file.
             st.image(
                 str(PROFILE_IMAGE),
-                width=220
+                width=420
             )
+            st.caption("Developer profile photo")
+
+            if st.button(
+                "🔍 View full-size photo",
+                key="view_full_profile_photo",
+                use_container_width=True
+            ):
+                show_full_profile_photo()
         else:
             render_html("""
             <div style="
