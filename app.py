@@ -639,15 +639,57 @@ div.stButton > button:focus {
     }
 }
 
-/* MOBILE */
+/* TABLET LAYOUT */
+
+@media screen and (min-width: 601px) and (max-width: 900px) {
+    .block-container {
+        padding-left: 1.1rem;
+        padding-right: 1.1rem;
+    }
+
+    .hero {
+        padding: 24px;
+    }
+
+    .hero-title {
+        font-size: 34px;
+    }
+
+    .feature-card {
+        padding: 16px;
+    }
+
+    [data-testid="stHorizontalBlock"] {
+        gap: 0.8rem;
+    }
+}
+
+/* MOBILE-FIRST LAYOUT */
 
 @media screen and (max-width: 600px) {
     .block-container {
-        padding: 1rem 0.8rem 2rem;
+        padding: 0.85rem 0.75rem 1.8rem;
+        max-width: 100%;
+    }
+
+    [data-testid="stHorizontalBlock"] {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.85rem !important;
+    }
+
+    [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+        width: 100% !important;
+        min-width: 100% !important;
+        flex: 1 1 100% !important;
     }
 
     .topbar {
         align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 18px;
+        padding-bottom: 13px;
     }
 
     .topbar-title {
@@ -661,10 +703,11 @@ div.stButton > button:focus {
     .hero {
         padding: 20px;
         min-height: auto;
+        border-radius: 16px;
     }
 
     .hero-title {
-        font-size: 28px;
+        font-size: clamp(27px, 8vw, 34px);
     }
 
     .hero-tagline {
@@ -673,48 +716,62 @@ div.stButton > button:focus {
 
     .hero-subtitle {
         font-size: 13px;
+        line-height: 1.65;
     }
 
     .hero-visual {
-        min-height: 190px;
+        min-height: 165px;
+        border-radius: 16px;
     }
 
     .robot {
-        font-size: 75px;
+        font-size: 68px;
     }
 
     .section-heading {
         font-size: 17px;
-        margin-top: 24px;
+        margin: 23px 0 12px;
     }
 
     .feature-card {
-        min-height: 150px;
-        padding: 15px;
+        min-height: auto;
+        padding: 17px;
+    }
+
+    .feature-icon {
+        font-size: 26px;
+        margin-bottom: 8px;
     }
 
     .feature-title {
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .feature-description {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .status-card {
-        padding: 13px;
+        min-height: auto;
+        padding: 15px;
     }
 
     .status-value {
-        font-size: 17px;
+        font-size: 19px;
     }
 
     .activity-card {
-        padding: 14px;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .activity-item {
+        font-size: 12px;
+        line-height: 1.55;
     }
 
     .profile-card {
-        padding: 18px;
+        padding: 17px;
     }
 
     .profile-name {
@@ -723,6 +780,59 @@ div.stButton > button:focus {
 
     [data-testid="stSidebar"] {
         min-width: 0;
+    }
+
+    [data-testid="stSidebar"] [data-testid="stImage"] img {
+        width: 78px !important;
+        height: 78px !important;
+    }
+
+    div.stButton > button,
+    [data-testid="stDownloadButton"] button {
+        min-height: 46px;
+        width: 100%;
+        font-size: 13px;
+    }
+
+    .stTextInput input,
+    .stTextArea textarea,
+    [data-baseweb="input"] input {
+        font-size: 16px !important;
+    }
+
+    [data-testid="stChatMessage"] {
+        padding: 0.7rem;
+        border-radius: 10px;
+    }
+
+    [data-testid="stFileUploader"] {
+        padding: 8px;
+    }
+
+    [data-testid="stDialog"] > div {
+        width: calc(100vw - 1rem) !important;
+        max-width: calc(100vw - 1rem) !important;
+    }
+
+    h1 {
+        font-size: 1.65rem !important;
+    }
+
+    h2 {
+        font-size: 1.35rem !important;
+    }
+
+    h3 {
+        font-size: 1.1rem !important;
+    }
+}
+
+/* Avoid hover-only movement on touch devices */
+@media (hover: none) {
+    .feature-card:hover,
+    .status-card:hover,
+    div.stButton > button:hover {
+        transform: none;
     }
 }
 
