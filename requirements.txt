@@ -1,0 +1,9 @@
+
+streamlit
+groq
+python-dotenv
+pillow
+plotly
+pypdf
+sentence-transformers
+chromadb
